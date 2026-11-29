@@ -344,6 +344,8 @@ do {
     }
     WingLayout.forcedTraits = [:]
     check(plain == 0, "no key, no trait")
+    check((0..<200).allSatisfy { WingLayout.trait(for: .running, key: "thread-\($0)") == nil }, "traits are off by default")
+    WingLayout.traitsOn = true
     check(everywhere == Set(WingLayout.Gag.allCases), "every trait shows up somewhere")
     let keys = (0..<2000).map { "thread-\($0)" }
     let characters = keys.filter { WingLayout.trait(for: .running, key: $0) != nil }

@@ -216,7 +216,7 @@ struct WingLayout: Equatable {
     /// - Running: trots with a hop, kicks up dust behind it, and blinks now and then.
     /// - Waiting: glances left and right, blinks, and taps its feet impatiently.
     /// - Woke: glances and blinks, and now and then nudges up a point.
-    /// - Done: sleeps, breathing slowly, while a small and a big "z" float up.
+    /// - Done: sleeps, breathing slowly.
     /// - Read: dozes dimly, breathing slower still.
     private static func critter(x: CGFloat, height: CGFloat, group: Group, index: Int, key: String?) -> CALayer {
         let size = critterSize
@@ -268,13 +268,6 @@ struct WingLayout: Equatable {
             let period: CFTimeInterval = group == .done ? 2.2 : 3.4
             bodyLayer.add(loop([flip("transform.translation.y", [0, 1])], duration: period, offset: phase(index, period)),
                           forKey: "breathe")
-            if group == .done {
-                let rise = min(7, max(headroom - 2, 3))
-                root.addSublayer(z(at: CGPoint(x: size.width - 3, y: size.height - 5), size: 6, rise: rise, period: 2.2,
-                                   offset: phase(index, 2.2)))
-                root.addSublayer(z(at: CGPoint(x: size.width - 3, y: size.height - 6), size: 7, rise: rise, period: 2.2,
-                                   offset: phase(index, 2.2) + 1.1))
-            }
             if let key, let gag = trait(for: group, key: key) {
                 addGag(gag, root: root, body: bodyLayer, eyes: eyes, group: group, index: index, key: key, headroom: headroom)
             }
@@ -339,27 +332,6 @@ struct WingLayout: Equatable {
             addGag(gag, root: root, body: bodyLayer, eyes: eyes, group: group, index: index, key: key, headroom: headroom)
         }
         return root
-    }
-
-    /// A "z" that drifts `rise` points up and to the right as it fades in and out.
-    private static func z(at origin: CGPoint, size: CGFloat, rise: CGFloat, period: CFTimeInterval,
-                          offset: CFTimeInterval) -> CALayer {
-        let z = CATextLayer()
-        z.string = "z"
-        z.font = NSFont.monospacedSystemFont(ofSize: size, weight: .bold)
-        z.fontSize = size
-        z.foregroundColor = green.cgColor
-        z.contentsScale = 2
-        z.frame = CGRect(x: origin.x, y: origin.y, width: size, height: size + 3)
-        z.opacity = 0
-        let drift = CABasicAnimation(keyPath: "transform.translation")
-        drift.fromValue = NSValue(size: .zero)
-        drift.toValue = NSValue(size: CGSize(width: 4, height: rise))
-        let fade = CAKeyframeAnimation(keyPath: "opacity")
-        fade.values = [0, 1, 0]
-        fade.keyTimes = [0, 0.3, 1]
-        z.add(loop([drift, fade], duration: period, offset: offset), forKey: "z")
-        return z
     }
 
     /// Jumps between values at the given key times (one more than values, from 0 to 1).

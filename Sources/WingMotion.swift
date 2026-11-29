@@ -366,7 +366,7 @@ final class WingAnimator {
         flip.fillMode = .backwards
         f.body.add(flip, forKey: "spin")
 
-        recolor(f.body, from: old, to: new, begin: begin + crouch * 0.5, duration: air, hideFrom: begin, hideUntil: begin + total + 0.3)
+        recolor(f.body, from: old, to: new, begin: begin + crouch * 0.5, duration: air)
         f.busyUntil = begin + total
 
         // Sparks fall behind along the arc, fading from the old color into the new.
@@ -472,10 +472,8 @@ final class WingAnimator {
 
     // MARK: Pieces
 
-    /// Fades every part of `layer` painted in `to` in from `from`, and hides its floating "z"s
-    /// until it has landed.
-    private func recolor(_ layer: CALayer, from: NSColor, to: NSColor, begin: CFTimeInterval, duration: CFTimeInterval,
-                         hideFrom: CFTimeInterval, hideUntil: CFTimeInterval) {
+    /// Fades every part of `layer` painted in `to` in from `from`.
+    private func recolor(_ layer: CALayer, from: NSColor, to: NSColor, begin: CFTimeInterval, duration: CFTimeInterval) {
         let target = to.cgColor
         // Redirected mid-jump: any color change already under way carries on.
         let recoloring = from != to
@@ -485,15 +483,6 @@ final class WingAnimator {
                 l.add(fade("fillColor", from, to, begin, duration), forKey: "recolor")
             } else if l.backgroundColor == target {
                 l.add(fade("backgroundColor", from, to, begin, duration), forKey: "recolor")
-            }
-            if l is CATextLayer {
-                let hide = CABasicAnimation(keyPath: "opacity")
-                hide.fromValue = 0
-                hide.toValue = 0
-                hide.duration = hideUntil - hideFrom
-                hide.beginTime = hideFrom
-                hide.fillMode = .backwards
-                l.add(hide, forKey: "hide")
             }
             l.sublayers?.forEach(walk)
         }

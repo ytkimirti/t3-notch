@@ -10,6 +10,7 @@ struct Config: Decodable {
     let token: String?
     private let servers: [Server]?
     let style: String?   // "critters" (default) or "equalizer"
+    let traits: Bool?    // easter-egg traits on critters, off by default
 
     /// Every configured server, each URL once.
     var allServers: [Server] {

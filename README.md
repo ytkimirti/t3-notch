@@ -3,7 +3,7 @@
 Your [T3 Code](https://github.com/ytkimirti/t3code) agents, living in the MacBook notch.
 
 <p align="center">
-  <img src="docs/critters.gif" width="704" alt="Pixel critters in a black wing grown out of the notch: blue ones trot and kick up dust while their agents work, a grey one glances around and taps its feet while it waits, an orange one nudges now and then after waking from a snooze, green ones doze under floating z's once finished, and dim ones breathe quietly once read. New agents pop in, a finishing agent flips over to its new spot, changing color in the air, and finished subagents puff away. Hovering the notch opens a list of the threads.">
+  <img src="docs/critters.gif" width="704" alt="Pixel critters in a black wing grown out of the notch: blue ones trot and kick up dust while their agents work, a grey one glances around and taps its feet while it waits, an orange one nudges now and then after waking from a snooze, green ones sleep once finished, and dim ones breathe quietly once read. New agents pop in, a finishing agent flips over to its new spot, changing color in the air, and finished subagents puff away. Hovering the notch opens a list of the threads.">
 </p>
 
 A black wing grows out of the notch's left edge with one figure per agent:
@@ -35,12 +35,13 @@ it again and it comes back.
 
 `critters` (the default): pixel creatures that blink now and then. They trot and kick up dust while
 working, glance around and tap their feet while waiting, nudge now and then when just woken, sleep
-under floating z's when done, and doze dimly once read.
+when done, and doze dimly once read.
 
-About one agent in ten is a character with a trait they keep on: shades, a cigar, a crown, a
-bird on the head, an umbrella in its own little rain, and more. The thread picks it, so an agent
-keeps its own, with one trait for each state. Most do a little bit now and then: the cigar
-glows and blows a smoke ring, the top hat tips, the bubble gum pops.
+With `"traits": true` in the config, about one agent in ten is a character with a trait they
+keep on: shades, a cigar, a crown, a bird on the head, an umbrella in its own little rain, and
+more. The thread picks it, so an agent keeps its own, with one trait for each state. Most do a
+little bit now and then: the cigar glows and blows a smoke ring, the top hat tips, the bubble
+gum pops.
 
 <details>
 <summary>Spoilers</summary>
@@ -93,7 +94,8 @@ On the Mac, write `~/.config/t3-notch/config.json` and keep it private (`chmod 6
 
 Agents from every server count together. With one server, top-level `"url"` and `"token"` work
 too. If a server drops, its agents keep counting for 30 seconds in case it comes right back.
-`style` is optional. Use the full hostname: URLSession upgrades a bare `http://dev` to HTTPS
+`style` is optional, and so is `traits` (easter eggs on the critters, off by default; see
+Styles). Use the full hostname: URLSession upgrades a bare `http://dev` to HTTPS
 because `.dev` is HSTS-preloaded.
 
 Then build, install to `~/Applications`, and run it as a LaunchAgent that starts at login:
